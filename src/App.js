@@ -1,13 +1,13 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route,BrowserRouter } from "react-router-dom";
 import { StudentProvider } from "./context/StudentContext";
+
 
 import StudentList from "./pages/StudentList";
 import FavouriteStudents from "./pages/FavouriteStudents";
 
-import { BrowserRouter } from "react-router-dom";
-
 import "./App.css";
-  
+import Navbar from "./components/Navbar";
+
 
 
 function App() {
@@ -16,13 +16,9 @@ function App() {
     <BrowserRouter>
       <StudentProvider>
         <div>
-          <nav>
-            <Link to="/">Student List</Link>
-            <Link to="/" className="fav-1">Home</Link>
-            <span className="fav-2">Favourite List</span>
-            <Link className="fav" to="/favourite">View Favourite</Link>
-          </nav>
-          
+
+          <Navbar />   
+
           <Routes>
             <Route path="/" element={<StudentList />} />
             <Route path="/favourite" element={<FavouriteStudents />} />

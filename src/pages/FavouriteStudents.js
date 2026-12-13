@@ -18,6 +18,12 @@ function FavouriteStudents() {
             <p className="page-description">
                 Your selected favourite students.
             </p>
+            
+            {favourites.length > 0 && (
+                <button className="clear-btn" onClick={() => setFavourites([])}>
+                    Clear All Favourites
+                </button>
+            )}
 
             <div className="student-container">
                 {favourites.length === 0 ? (
